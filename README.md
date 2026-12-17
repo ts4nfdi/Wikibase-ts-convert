@@ -8,8 +8,8 @@ could be than indexed to OLS based systems such as SemLookP.
 ## Requirements
 
 * python3.9
-* SPARQLWrapper
 * rdflib
+* requests
 
 ## Setup
 
@@ -51,6 +51,9 @@ Available pipelines:
 
 - ohdab
 - mathmoddb
+- four_mms
+- ost_data
+- cpr
 
 Examples:
 
