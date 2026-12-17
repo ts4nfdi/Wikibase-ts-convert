@@ -1,76 +1,31 @@
-from SPARQLWrapper import SPARQLWrapper, JSON
 from rdflib import Graph, Namespace, Literal, URIRef
 from rdflib.namespace import OWL, RDF, RDFS, DCTERMS, XSD, SKOS
-from . import issue_text_builder
-
 import time
 import json
-import os
+from pathlib import Path
+
+from . import issue_text_builder
+from pipelines.common.factgrid import FactGridClient
+from pipelines.common.ontology import export_ontology
+from . import queries
+
 
 # Path to folder of this file
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+BASE_DIR = Path(__file__).resolve().parent
 
-RESOURCES_DIR = os.path.join(BASE_DIR, "resources")
-OUT_DIR = os.path.join(BASE_DIR, "out")
+RESOURCES_DIR = BASE_DIR / "resources"
+OUT_DIR = BASE_DIR / "out"
 
-# FactGrid SPARQL endpoint
-ENDPOINT = "https://database.factgrid.de/sparql"
+# client for queries
+client = FactGridClient()
 
-CACHE_FILE = os.path.join(RESOURCES_DIR, "fetchresult.json")
-
-# SPARQL query
-# NOTE: If you change the query, delete the caching file "resources/fetchresult.json" to get updated results !!!
-QUERY_TEMPLATE = """
-SELECT ?OhdAB_ID ?OhdAB_Schluessel ?OhdAB_SchluesselLabel ?Normansetzung
-       ?Weiblich ?Maennlich
-       ?OhdAB_01 ?OhdAB_01Label
-       ?OhdAB_02 ?OhdAB_02Label
-       ?OhdAB_03 ?OhdAB_03Label
-       ?OhdAB_04 ?OhdAB_04Label
-       ?OhdAB_05 ?OhdAB_05Label
-       ?OhdAB_AB ?OhdAB_ABLabel
-       ?AnforderungLabel
-WHERE {
-  SERVICE wikibase:label { bd:serviceParam wikibase:language "%LANG%". }
-
-  ?OhdAB_Schluessel wdt:P2 wd:Q647777.
-  OPTIONAL { ?OhdAB_Schluessel wdt:P904 ?OhdAB_ID. }
-
-  OPTIONAL {
-    ?OhdAB_Schluessel wdt:P914 ?Normansetzung.
-    FILTER (LANG(?Normansetzung) = "%LANG%")
-  }
-
-  
-  OPTIONAL {
-    ?OhdAB_Schluessel wdt:P888 ?Weiblich.
-    FILTER (LANG(?Weiblich) = "%LANG%")
-  }
-    
-  OPTIONAL {
-    ?OhdAB_Schluessel wdt:P889 ?Maennlich.
-    FILTER (LANG(?Maennlich) = "%LANG%")
-  }
-
-  OPTIONAL {
-    ?OhdAB_Schluessel wdt:P1007 ?OhdAB_01.
-    ?OhdAB_01 wdt:P1007 ?OhdAB_02.
-    ?OhdAB_02 wdt:P1007 ?OhdAB_03.
-    ?OhdAB_03 wdt:P1007 ?OhdAB_04.
-    ?OhdAB_04 wdt:P1007 ?OhdAB_05.
-    ?OhdAB_05 wdt:P1007 ?OhdAB_AB.
-  }
-
-  OPTIONAL { ?OhdAB_Schluessel wdt:P911 ?Anforderung. }
-}
-ORDER BY (?OhdAB_ID)
-"""
+CACHE_FILE = RESOURCES_DIR / "fetchresult.json"
 
 # Namespaces
 OMW = Namespace("https://database.factgrid.de")
 
 
-# The ontology URI (choose one)
+# The ontology URI
 ONTOLOGY_URI = URIRef("https://database.factgrid.de/wiki/FactGrid:OhdAB-Datenbank")
 
 
@@ -87,11 +42,13 @@ def add_ontology_metadata(g: Graph):
            Literal("Ontology of the historical German-language nomenclature for offices and professions "
                    "| OhdAB", lang="en")))
 
-    g.add((ONTOLOGY_URI, DCTERMS.creator,
-           Literal("Katrin Moeller")))  # adjust
+    orcid = client.get_orcid("Katrin Moeller")
+    creator = "Katrin Moeller" if not orcid else f"Katrin Moeller; {orcid}"
+    g.add((ONTOLOGY_URI, DCTERMS.creator, Literal(creator)))
 
-    g.add((ONTOLOGY_URI, DCTERMS.publisher,
-           Literal("Olaf Simons")))  # adjust
+    orcid = client.get_orcid("Olaf Simons")
+    publisher = "Olaf Simons" if not orcid else f"Olaf Simons; {orcid}"
+    g.add((ONTOLOGY_URI, DCTERMS.publisher, Literal(publisher)))
 
     # TODO: select license properly
     g.add((ONTOLOGY_URI, DCTERMS.license,
@@ -136,7 +93,7 @@ def run_query(query: str, cache: bool):
     # ---------------------------------------------
     # 1. If file exists → load cached JSON
     # ---------------------------------------------
-    if cache and os.path.exists(CACHE_FILE):
+    if cache and CACHE_FILE.exists() and CACHE_FILE.is_file():
         print(f"✔ Loading cached SPARQL result from {CACHE_FILE}")
         with open(CACHE_FILE, "r", encoding="utf-8") as f:
             return json.load(f)
@@ -147,17 +104,12 @@ def run_query(query: str, cache: bool):
     print("↻ Fetching SPARQL result from FactGrid…")
 
     MAX_ATTEMPTS = 5
-    REQUEST_TIMEOUT = 75
     WAIT_BETWEEN_REQUESTS = 30
 
-    sparql = SPARQLWrapper(ENDPOINT)
-    sparql.setQuery(query)
-    sparql.setReturnFormat(JSON)
-    sparql.setTimeout(REQUEST_TIMEOUT)
     for i in range(5):
         try:
             print(f"SPARQL request attempt {i+1}/{MAX_ATTEMPTS}")
-            results = sparql.query().convert()
+            results = client.query(query)
             break
         except Exception as e:
             print(f"SPARQL request failed with error: {e}")
@@ -170,7 +122,7 @@ def run_query(query: str, cache: bool):
     # ---------------------------------------------
     # 3. Save result to cache file
     # ---------------------------------------------
-    os.makedirs(RESOURCES_DIR, exist_ok=True)
+    RESOURCES_DIR.mkdir(parents=True, exist_ok=True)
 
     with open(CACHE_FILE, "w", encoding="utf-8") as f:
         json.dump(results, f, ensure_ascii=False, indent=2)
@@ -306,10 +258,10 @@ def merge_results(results_de, results_en):
         for k, v in row.items():
             entry[f"{k}_{lang}"] = v["value"]
 
-    for row in results_de["results"]["bindings"]:
+    for row in results_de:
         add_row(row, "de")
 
-    for row in results_en["results"]["bindings"]:
+    for row in results_en:
         add_row(row, "en")
 
     return merged
@@ -321,8 +273,8 @@ def main():
     G.bind("ohdab-prop", "https://database.factgrid.de/wiki/Property:")
 
     # results = run_query(QUERY)
-    results_de = run_query(QUERY_TEMPLATE.replace("%LANG%", "de"), False)
-    results_en = run_query(QUERY_TEMPLATE.replace("%LANG%", "en"), False)
+    results_de = run_query(queries.QUERY_TEMPLATE.replace("%LANG%", "de"), False)
+    results_en = run_query(queries.QUERY_TEMPLATE.replace("%LANG%", "en"), False)
     results = merge_results(results_de, results_en)
 
     # Print raw JSON
@@ -335,8 +287,7 @@ def main():
 
     # Save file
     add_ontology_metadata(G)
-    G.serialize(os.path.join(OUT_DIR, "OhdAB.ttl"), format="turtle")
-    print("RDF exported to OhdAB.ttl")
+    export_ontology(G, OUT_DIR / "OhdAB.ttl", rdf_format = "turtle")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,227 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="https://database.factgrid.de/wiki/Item:Q2230435#"
+     xml:base="https://database.factgrid.de/wiki/Item:Q2230435"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     xmlns:schema="https://schema.org/"
+     xmlns:dcterms="http://purl.org/dc/terms/"
+     xmlns:four_mms="https://database.factgrid.de/entity/">
+    <owl:Ontology rdf:about="https://database.factgrid.de/wiki/Item:Q2230435">
+        <dcterms:abstract xml:lang="de">Im Zusammenhang mit der Veröffentlichung der Empfehlung eines NFDI4Memory Metadatenschemas (4MMS) sind die 4MMS Content Notes als kontrolliertes Vokabular zur Kennzeichnung von Inhalten im Zusammenhang mit der Interpretation von Forschungsdaten angelegt worden. Das Konzept orientiert sich dabei an in den Bildungswissenschaften und der Verhaltenspsychologie erprobten Warnkonzepten (vgl. &quot;Triggerwarnung&quot;, &quot;Inhaltswarnung&quot; etc.) und damit verbundenen Beobachtungen. Ziele einer solchen Kennzeichnung können etwa darin bestehen, individuelle Sekundärtraumatisierungen durch unvorhergesehene Interaktion mit verstörend empfundenen Inhalten zu vermeiden oder moralische Distanzierungen zu in Forschungsdaten referenzierten Inhalten (etwa in anachronistischer Sprache) kundzutun. Da es sich nicht ausschließlich um &quot;Warnhinweise&quot; im engeren Sinne handelt, wird der aus dem Englischen übernommene Begriff der &quot;Content Notes&quot; bemüht. Das Vokabular wird fortwährend auf Basis forschungspraktischer Beobachtungen weiterentwickelt.</dcterms:abstract>
+        <dcterms:creator xml:lang="en">Florian Siemund</dcterms:creator>
+        <dcterms:language xml:lang="en">German</dcterms:language>
+        <dcterms:license xml:lang="en">CC BY-SA 4.0</dcterms:license>
+        <dcterms:publisher xml:lang="en">BSB | Bayerische Staatsbibliothek, München</dcterms:publisher>
+        <dcterms:title xml:lang="en">4MMS Content Notes</dcterms:title>
+        <schema:email>mailto:ta2-nfdi4memory@bsb-muenchen.de</schema:email>
+    </owl:Ontology>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Annotation properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+
+    
+
+
+    <!-- http://purl.org/dc/terms/abstract -->
+
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/abstract"/>
+    
+
+
+    <!-- http://purl.org/dc/terms/creator -->
+
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/creator"/>
+    
+
+
+    <!-- http://purl.org/dc/terms/language -->
+
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/language"/>
+    
+
+
+    <!-- http://purl.org/dc/terms/license -->
+
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/license"/>
+    
+
+
+    <!-- http://purl.org/dc/terms/publisher -->
+
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/publisher"/>
+    
+
+
+    <!-- http://purl.org/dc/terms/title -->
+
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/title"/>
+    
+
+
+    <!-- https://database.factgrid.de/entity/P34 -->
+
+
+    <owl:AnnotationProperty rdf:about="https://database.factgrid.de/entity/P34">
+        <rdfs:label xml:lang="de">Benennung</rdfs:label>
+        <rdfs:label xml:lang="en">Naming</rdfs:label>
+        <schema:description xml:lang="en">to state historical names; use qualifiers P49/P50 (Begin date/End date) or P290/P291 (First known date/Last known date) to date observations, use P820+Q1817761 for the official name</schema:description>
+        <schema:description xml:lang="de">zur Angabe historischer Namen; verwenden Sie die Qualifikatoren P49/P50 oder P290/P291 zur Datierung von Beobachtungen und P820+Q1817761 für den offiziellen Namen</schema:description>
+    </owl:AnnotationProperty>
+    
+
+
+    <!-- https://database.factgrid.de/entity/P423 -->
+
+
+    <owl:AnnotationProperty rdf:about="https://database.factgrid.de/entity/P423">
+        <rdfs:label xml:lang="de">Definition</rdfs:label>
+        <rdfs:label xml:lang="en">Definition</rdfs:label>
+        <schema:description xml:lang="en">to quote (contemporary) definitions of an item</schema:description>
+        <schema:description xml:lang="de">um (zeitgenössische) Definitionen eines Gegenstandes zu zitieren</schema:description>
+    </owl:AnnotationProperty>
+    
+
+
+    <!-- https://schema.org/description -->
+
+
+    <owl:AnnotationProperty rdf:about="https://schema.org/description"/>
+    
+
+
+    <!-- https://schema.org/email -->
+
+
+    <owl:AnnotationProperty rdf:about="https://schema.org/email"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Classes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+
+    
+
+
+    <!-- https://database.factgrid.de/entity/Q2230436 -->
+
+
+    <owl:Class rdf:about="https://database.factgrid.de/entity/Q2230436">
+        <four_mms:P34 xml:lang="de">Themen der Gewalt</four_mms:P34>
+        <four_mms:P34 xml:lang="en">Themes of Violence</four_mms:P34>
+        <four_mms:P423 xml:lang="de">Forschungsdatensatz thematisiert Themen im Zusammenhang mit physischer Gewalt gegen Mensch oder Tier.</four_mms:P423>
+        <four_mms:P423 xml:lang="en">Research Data addresses topics related to physical violence against humans or animals.</four_mms:P423>
+    </owl:Class>
+    
+
+
+    <!-- https://database.factgrid.de/entity/Q2230437 -->
+
+
+    <owl:Class rdf:about="https://database.factgrid.de/entity/Q2230437">
+        <four_mms:P34 xml:lang="de">Themen zum Tod</four_mms:P34>
+        <four_mms:P34 xml:lang="en">Themes of Death</four_mms:P34>
+        <four_mms:P423 xml:lang="de">Forschungsdatensatz thematisiert Sterblichkeit, Tod als soziales phänomen, Verlust.</four_mms:P423>
+        <four_mms:P423 xml:lang="en">Research Data addresses issues of mortality and death as a social phenomenon. The experience of loss.</four_mms:P423>
+    </owl:Class>
+    
+
+
+    <!-- https://database.factgrid.de/entity/Q2230438 -->
+
+
+    <owl:Class rdf:about="https://database.factgrid.de/entity/Q2230438">
+        <four_mms:P34 xml:lang="de">Themen des Missbrauchs</four_mms:P34>
+        <four_mms:P34 xml:lang="en">Themes of Abuse</four_mms:P34>
+        <four_mms:P423 xml:lang="de">Forschungsdatensatz thematisiert systematische/kollektive oder individuelle Missbrauchserfahrungen und psychische Gewalt.</four_mms:P423>
+        <four_mms:P423 xml:lang="en">Research Data addresses systematic/collective or individual experience of abuse and psychological violence.</four_mms:P423>
+    </owl:Class>
+    
+
+
+    <!-- https://database.factgrid.de/entity/Q2230439 -->
+
+
+    <owl:Class rdf:about="https://database.factgrid.de/entity/Q2230439">
+        <four_mms:P34 xml:lang="de">Themen der Diskriminierung</four_mms:P34>
+        <four_mms:P34 xml:lang="en">Themes of Discrimination</four_mms:P34>
+        <four_mms:P423 xml:lang="de">Forschungsdatensatz thematisiert systematisch diskriminatorische Unrechtskontexte historischer oder gegenwärtiger Art.</four_mms:P423>
+        <four_mms:P423 xml:lang="en">Research Data addresses systematical discrimination of groups or individuals in historical or current context.</four_mms:P423>
+    </owl:Class>
+    
+
+
+    <!-- https://database.factgrid.de/entity/Q2230440 -->
+
+
+    <owl:Class rdf:about="https://database.factgrid.de/entity/Q2230440">
+        <four_mms:P34 xml:lang="en">Anachronistic Language</four_mms:P34>
+        <four_mms:P34 xml:lang="de">Anachronistische Sprache</four_mms:P34>
+        <four_mms:P423 xml:lang="de">Forschungsdatensatz enthält oder referenziert anachronistische (Bild-) Sprache, die nach gegenwärtigem Verständnis als unangemessen gilt.</four_mms:P423>
+        <four_mms:P423 xml:lang="en">Research Data includes or references anachronistic (visual-) language, which is considered to be inappropriate as of current understanding.</four_mms:P423>
+    </owl:Class>
+    
+
+
+    <!-- https://database.factgrid.de/entity/Q2230441 -->
+
+
+    <owl:Class rdf:about="https://database.factgrid.de/entity/Q2230441">
+        <four_mms:P34 xml:lang="en">Drastic Depictions</four_mms:P34>
+        <four_mms:P34 xml:lang="de">Drastische Abbildungen</four_mms:P34>
+        <four_mms:P423 xml:lang="de">Forschungsdatensatz enthält potenziell verstörendes Bildmaterial. Auch für Film anzuwenden.</four_mms:P423>
+        <four_mms:P423 xml:lang="en">Research Data includes or references drastic images (moving or still), which might have a disturbing effect on viewers.</four_mms:P423>
+    </owl:Class>
+    
+
+
+    <!-- https://database.factgrid.de/entity/Q2230442 -->
+
+
+    <owl:Class rdf:about="https://database.factgrid.de/entity/Q2230442">
+        <four_mms:P34 xml:lang="en">Drastic Audio</four_mms:P34>
+        <four_mms:P34 xml:lang="de">Drastisches Audiomaterial</four_mms:P34>
+        <four_mms:P423 xml:lang="de">Forschungsdatensatz enthält potenziell verstörendes Audiomaterial.</four_mms:P423>
+        <four_mms:P423 xml:lang="en">Research Data includes or references drastic sounds, which might have a disturbing effect on viewers.</four_mms:P423>
+    </owl:Class>
+    
+
+
+    <!-- https://database.factgrid.de/entity/Q2230443 -->
+
+
+    <owl:Class rdf:about="https://database.factgrid.de/entity/Q2230443">
+        <four_mms:P34 xml:lang="en">Invisible person(s)</four_mms:P34>
+        <four_mms:P34 xml:lang="de">Unsichtbare person(en)</four_mms:P34>
+        <four_mms:P423 xml:lang="de">Forschungsdatensatz muss unter Mitwirkung von Personen entstanden sein, deren Identität gegenwärtig nicht bekannt ist.</four_mms:P423>
+        <four_mms:P423 xml:lang="en">Research Data depends on previous work of individuals, whose identities are currently unknown.</four_mms:P423>
+    </owl:Class>
+</rdf:RDF>
+
+
+
+<!-- Generated by the OWL API (version 5.5.1) https://github.com/owlcs/owlapi/ -->
+
+

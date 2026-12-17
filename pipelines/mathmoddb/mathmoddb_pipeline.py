@@ -1,166 +1,22 @@
-from SPARQLWrapper import SPARQLWrapper, JSON
 from rdflib import Graph, Namespace, Literal, URIRef, BNode
 from rdflib.namespace import OWL, RDF, RDFS, DCTERMS, XSD, SDO, FOAF
 from pathlib import Path
-import subprocess
 import datetime
 
+from . import queries
+from pipelines.common.ontology import export_ontology
+from pipelines.common.sparql import SparqlClient
+
 BASE_DIR = Path(__file__).resolve().parent
-RESOURCES_DIR = BASE_DIR / "resources"
+OUT_DIR = BASE_DIR / "out"
 
 # FactGrid SPARQL endpoint
 ENDPOINT = "https://query.portal.mardi4nfdi.de/sparql"
+client = SparqlClient(ENDPOINT)
 
 # Namespaces
 OMW = Namespace("https://portal.mardi4nfdi.de/entity/")
 ONTOLOGY_URI = URIRef("https://portal.mardi4nfdi.de/wiki/MathModDB/")
-
-
-# helper method for sending a sparql query to the endpoint and cleaning to result
-def get_answer_from_endpoint(query):
-    sparql = SPARQLWrapper(ENDPOINT)
-    sparql.setQuery(query)
-    sparql.setReturnFormat(JSON)
-
-    results = sparql.query().convert()
-    results = results["results"]["bindings"]
-
-    return results
-
-
-# =============================================================================
-# SPARQL QUERIES
-# =============================================================================
-# This query pulls all individuals in the mathmoddb scope.
-# This query is used to define each individual and add their label and description.
-INDIVIDUALS_QUERY = """
-SELECT DISTINCT
-  ?item
-  ?itemId
-  ?itemLabel
-  ?itemDescription
-WHERE {
-  ?item wdt:P1495 wd:Q6534265 .
-
-  BIND(
-    REPLACE(STR(?item), "^.*/", "")
-    AS ?itemId
-  )
-
-  SERVICE wikibase:label {
-    bd:serviceParam wikibase:language "en" .
-  }
-}
-"""
-
-# This query pulls all wikibase properties used by individuals in the mathmoddb scope.
-# This query is used to define each property.
-PROPERTIES_QUERY = """
-SELECT DISTINCT
-  ?property
-  ?propertyId
-  ?propertyLabel
-  ?propertyDescription
-WHERE {
-  ?item wdt:P1495 wd:Q6534265 .
-  ?item ?directProperty ?value .
-
-  ?property wikibase:directClaim ?directProperty .
-
-  BIND(
-    REPLACE(STR(?property), "^.*/", "")
-    AS ?propertyId
-  )
-
-  SERVICE wikibase:label {
-    bd:serviceParam wikibase:language "en" .
-  }
-}
-"""
-
-# This query pulls all properties used as qualifier properties by statements that are targeted by individuals in the
-# mathmoddb scope. This query is used to define the qualifier properties.
-QUALIFIER_PROPERTIES_QUERY = """
-SELECT DISTINCT
-    ?property
-    ?propertyId
-    ?propertyLabel
-    ?propertyDescription
-WHERE {
-    ?individual wdt:P1495 wd:Q6534265 .
-
-    ?baseProperty wikibase:claim ?statementProperty .
-    ?individual ?statementProperty ?statement .
-
-    ?property wikibase:qualifier ?qualifierProperty .
-    ?statement ?qualifierProperty ?qualifierValue .
-
-    BIND(
-    REPLACE(STR(?property), "^.*/", "")
-    AS ?propertyId
-    )
-
-    SERVICE wikibase:label {
-        bd:serviceParam wikibase:language "en" .
-    }
-}
-"""
-
-# This query pulls all classes the mathmoddb scope consists of .
-# This query is used to define the classes and their label and description.
-CLASSES_QUERY = """
-SELECT DISTINCT
-  ?class
-  ?classLabel
-  ?classDescription
-WHERE {
-  wd:Q6534265 wdt:P265 ?class .
-
-  SERVICE wikibase:label {
-    bd:serviceParam wikibase:language "en" .
-  }
-}
-"""
-
-# This query pulls one row per statement with a qualifier for each individual.
-QUALIFIER_QUERY = """
-SELECT DISTINCT
-    ?individual
-    ?property
-    ?statementValue
-    ?qualifierProperty
-    ?qualifierValue
-WHERE {
-    ?individual wdt:P1495 wd:Q6534265 .
-
-    ?property wikibase:claim ?statementProperty ;
-              wikibase:statementProperty ?statementValueProperty .
-  
-    ?individual ?statementProperty ?statement .
-
-    ?statement ?statementValueProperty ?statementValue .
-
-    ?qualifierProperty wikibase:qualifier ?qualifierPredicate .
-  
-    # The statement must contain a qualifier property and its value.
-    ?statement ?qualifierPredicate ?qualifierValue .
-}
-"""
-
-# This query pulls one row per property on an individual.
-# This query is used to add all properties to the individuals
-INDIVIDUAL_PROPERTY_VALUE_QUERY = """
-SELECT DISTINCT
-  ?item
-  ?property
-  ?value
-WHERE {
-  ?item wdt:P1495 wd:Q6534265 .
-  ?item ?directProperty ?value .
-
-  ?property wikibase:directClaim ?directProperty .
-}
-"""
 
 
 # =============================================================================
@@ -432,46 +288,28 @@ def main():
     add_ontology_metadata(g)
 
     # add individuals to graph
-    individuals = get_answer_from_endpoint(INDIVIDUALS_QUERY)
+    individuals = client.query(queries.INDIVIDUALS_QUERY)
     add_individuals_to_graph(individuals, g)
 
     # add classes to graph
-    classes = get_answer_from_endpoint(CLASSES_QUERY)
+    classes = client.query(queries.CLASSES_QUERY)
     class_uris = add_classes_to_graph(classes, g)
 
     # add properties and qualifier properties to graph
-    properties = get_answer_from_endpoint(PROPERTIES_QUERY)
-    q_properties = get_answer_from_endpoint(QUALIFIER_PROPERTIES_QUERY)
+    properties = client.query(queries.PROPERTIES_QUERY)
+    q_properties = client.query(queries.QUALIFIER_PROPERTIES_QUERY)
     all_properties = properties + q_properties
     add_properties_to_graph(all_properties, g)
 
     # add qualifiers to graph
-    qualifier_data = get_answer_from_endpoint(QUALIFIER_QUERY)
+    qualifier_data = client.query(queries.QUALIFIER_QUERY)
     add_qualifiers_to_graph(qualifier_data, g)
 
     # add all individual property relations
-    ipv = get_answer_from_endpoint(INDIVIDUAL_PROPERTY_VALUE_QUERY)
+    ipv = client.query(queries.INDIVIDUAL_PROPERTY_VALUE_QUERY)
     add_individual_property_value_triples_to_graph(ipv, g, class_uris)
 
-    # Serialize output
-    out_dir = BASE_DIR / "out"
-    out_dir.mkdir(parents=True, exist_ok=True)
-    output_file = "MathModDB.owl"
-    g.serialize(destination=out_dir / output_file, format="pretty-xml")
-    print(f"serialized graph to {output_file}")
-
-    # apply formatter
-    # ontology-formatter.jar uses the OWL API
-    subprocess.run(
-        [
-            "java",
-            "-jar",
-            str(BASE_DIR.parent / "resources" / "ontology-formatter.jar"),
-            str(out_dir / "MathModDB.owl"),
-            str(out_dir / "MathModDB.owl"),
-        ],
-        check=True,
-    )
+    export_ontology(g, OUT_DIR / "MathModDB.owl")
 
 
 if __name__ == "__main__":
