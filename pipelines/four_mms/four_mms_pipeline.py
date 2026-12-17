@@ -80,8 +80,8 @@ def add_properties_to_graph(g: Graph, properties: list[dict]):
 
 def add_items_to_graph(g: Graph, items: list[dict], properties: dict):
     qualifiers = {
-        "Bennenung_de": {"lang": "de", "property": "P34"},
-        "Bennenung_en": {"lang": "en", "property": "P34"},
+        "Benennung_de": {"lang": "de", "property": "P34"},
+        "Benennung_en": {"lang": "en", "property": "P34"},
         "Definition_de": {"lang": "de", "property": "P423"},
         "Definition_en": {"lang": "en", "property": "P423"},
         "DatasetRange_de": {"lang": "de", "property": "P1558"},
@@ -92,6 +92,8 @@ def add_items_to_graph(g: Graph, items: list[dict], properties: dict):
             raise ValueError("Expected URI for identifier of Item")
 
         item_uri = URIRef(entry["item"]["value"])
+
+        g.add((item_uri, RDF.type, OWL.Class))
 
         for qualifier, qualifier_stats in qualifiers.items():
             if qualifier in entry:

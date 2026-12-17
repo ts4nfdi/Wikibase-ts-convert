@@ -10,16 +10,13 @@
      xmlns:dcterms="http://purl.org/dc/terms/"
      xmlns:four_mms="https://database.factgrid.de/entity/">
     <owl:Ontology rdf:about="https://database.factgrid.de/wiki/Item:Q2230435">
-        <dcterms:abstract xml:lang="de">Die OstData-Forschungsdatentypen sind ein kontrolliertes Vokabular, das den Bestand an Forschungsdaten im OstData-Forschungsdatenrepositorium anhand übergeordneter formal-inhaltlicher Aspekte gruppiert. Der Forschungsdatentyp gibt an, in welcher Form sich die Inhalte des Forschungsdatensatz ausdrücken und wie die Daten von Menschen aufgefasst werden können. Die Zuordnung von Forschungsdaten zu den Kategorien definiert sich über deren inhaltlich-formalen Ausdruck unabhängig vom Dateiformat und den konkreten Inhalten. Der OstData-Forschungsdatentyp wurde im Rahmen des Forschungsdatendienstes entwickelt und basiert auf Daten, die in der Ost-, Ostmittel- und Südosteuropaforschung weit verbreitet sind.</dcterms:abstract>
-        <dcterms:abstract xml:lang="en">The OstData research data types are a controlled vocabulary that groups the research data held in the OstData research data repository based on overarching formal and content-related aspects. The research data type specifies the form in which the contents of the research dataset are expressed and how the data can be understood by humans. The classification of research data into categories is determined by their substantive and formal characteristics, regardless of file format or specific content. The OstData research data type was developed as part of the Research Data Service and is based on data that is widely used in research on Eastern, Central Eastern, and Southeastern Europe.</dcterms:abstract>
-        <dcterms:creator>Arnošt Štanzel; https://orcid.org/0000-0002-4686-8185</dcterms:creator>
-        <dcterms:language xml:lang="en">English</dcterms:language>
+        <dcterms:abstract xml:lang="de">Im Zusammenhang mit der Veröffentlichung der Empfehlung eines NFDI4Memory Metadatenschemas (4MMS) sind die 4MMS Content Notes als kontrolliertes Vokabular zur Kennzeichnung von Inhalten im Zusammenhang mit der Interpretation von Forschungsdaten angelegt worden. Das Konzept orientiert sich dabei an in den Bildungswissenschaften und der Verhaltenspsychologie erprobten Warnkonzepten (vgl. &quot;Triggerwarnung&quot;, &quot;Inhaltswarnung&quot; etc.) und damit verbundenen Beobachtungen. Ziele einer solchen Kennzeichnung können etwa darin bestehen, individuelle Sekundärtraumatisierungen durch unvorhergesehene Interaktion mit verstörend empfundenen Inhalten zu vermeiden oder moralische Distanzierungen zu in Forschungsdaten referenzierten Inhalten (etwa in anachronistischer Sprache) kundzutun. Da es sich nicht ausschließlich um &quot;Warnhinweise&quot; im engeren Sinne handelt, wird der aus dem Englischen übernommene Begriff der &quot;Content Notes&quot; bemüht. Das Vokabular wird fortwährend auf Basis forschungspraktischer Beobachtungen weiterentwickelt.</dcterms:abstract>
+        <dcterms:creator xml:lang="en">Florian Siemund</dcterms:creator>
         <dcterms:language xml:lang="en">German</dcterms:language>
-        <dcterms:license xml:lang="en">CC BY 4.0</dcterms:license>
+        <dcterms:license xml:lang="en">CC BY-SA 4.0</dcterms:license>
         <dcterms:publisher xml:lang="en">BSB | Bayerische Staatsbibliothek, München</dcterms:publisher>
-        <dcterms:title xml:lang="de">OstData Forschungsdatentyp</dcterms:title>
-        <dcterms:title xml:lang="en">OstData Research Data Type</dcterms:title>
-        <schema:email>https://www.osmikon.de/servicemenue/ueber-uns/ueber-ostdata</schema:email>
+        <dcterms:title xml:lang="en">4MMS Content Notes</dcterms:title>
+        <schema:email>mailto:ta2-nfdi4memory@bsb-muenchen.de</schema:email>
     </owl:Ontology>
     
 
@@ -119,44 +116,108 @@
     <!-- 
     ///////////////////////////////////////////////////////////////////////////////////////
     //
-    // Annotations
+    // Classes
     //
     ///////////////////////////////////////////////////////////////////////////////////////
      -->
 
 
-    <rdf:Description rdf:about="https://database.factgrid.de/entity/Q2230436">
+    
+
+
+    <!-- https://database.factgrid.de/entity/Q2230436 -->
+
+
+    <owl:Class rdf:about="https://database.factgrid.de/entity/Q2230436">
+        <four_mms:P34 xml:lang="de">Themen der Gewalt</four_mms:P34>
+        <four_mms:P34 xml:lang="en">Themes of Violence</four_mms:P34>
         <four_mms:P423 xml:lang="de">Forschungsdatensatz thematisiert Themen im Zusammenhang mit physischer Gewalt gegen Mensch oder Tier.</four_mms:P423>
         <four_mms:P423 xml:lang="en">Research Data addresses topics related to physical violence against humans or animals.</four_mms:P423>
-    </rdf:Description>
-    <rdf:Description rdf:about="https://database.factgrid.de/entity/Q2230437">
+    </owl:Class>
+    
+
+
+    <!-- https://database.factgrid.de/entity/Q2230437 -->
+
+
+    <owl:Class rdf:about="https://database.factgrid.de/entity/Q2230437">
+        <four_mms:P34 xml:lang="de">Themen zum Tod</four_mms:P34>
+        <four_mms:P34 xml:lang="en">Themes of Death</four_mms:P34>
         <four_mms:P423 xml:lang="de">Forschungsdatensatz thematisiert Sterblichkeit, Tod als soziales phänomen, Verlust.</four_mms:P423>
         <four_mms:P423 xml:lang="en">Research Data addresses issues of mortality and death as a social phenomenon. The experience of loss.</four_mms:P423>
-    </rdf:Description>
-    <rdf:Description rdf:about="https://database.factgrid.de/entity/Q2230438">
+    </owl:Class>
+    
+
+
+    <!-- https://database.factgrid.de/entity/Q2230438 -->
+
+
+    <owl:Class rdf:about="https://database.factgrid.de/entity/Q2230438">
+        <four_mms:P34 xml:lang="de">Themen des Missbrauchs</four_mms:P34>
+        <four_mms:P34 xml:lang="en">Themes of Abuse</four_mms:P34>
         <four_mms:P423 xml:lang="de">Forschungsdatensatz thematisiert systematische/kollektive oder individuelle Missbrauchserfahrungen und psychische Gewalt.</four_mms:P423>
         <four_mms:P423 xml:lang="en">Research Data addresses systematic/collective or individual experience of abuse and psychological violence.</four_mms:P423>
-    </rdf:Description>
-    <rdf:Description rdf:about="https://database.factgrid.de/entity/Q2230439">
+    </owl:Class>
+    
+
+
+    <!-- https://database.factgrid.de/entity/Q2230439 -->
+
+
+    <owl:Class rdf:about="https://database.factgrid.de/entity/Q2230439">
+        <four_mms:P34 xml:lang="de">Themen der Diskriminierung</four_mms:P34>
+        <four_mms:P34 xml:lang="en">Themes of Discrimination</four_mms:P34>
         <four_mms:P423 xml:lang="de">Forschungsdatensatz thematisiert systematisch diskriminatorische Unrechtskontexte historischer oder gegenwärtiger Art.</four_mms:P423>
         <four_mms:P423 xml:lang="en">Research Data addresses systematical discrimination of groups or individuals in historical or current context.</four_mms:P423>
-    </rdf:Description>
-    <rdf:Description rdf:about="https://database.factgrid.de/entity/Q2230440">
+    </owl:Class>
+    
+
+
+    <!-- https://database.factgrid.de/entity/Q2230440 -->
+
+
+    <owl:Class rdf:about="https://database.factgrid.de/entity/Q2230440">
+        <four_mms:P34 xml:lang="en">Anachronistic Language</four_mms:P34>
+        <four_mms:P34 xml:lang="de">Anachronistische Sprache</four_mms:P34>
         <four_mms:P423 xml:lang="de">Forschungsdatensatz enthält oder referenziert anachronistische (Bild-) Sprache, die nach gegenwärtigem Verständnis als unangemessen gilt.</four_mms:P423>
         <four_mms:P423 xml:lang="en">Research Data includes or references anachronistic (visual-) language, which is considered to be inappropriate as of current understanding.</four_mms:P423>
-    </rdf:Description>
-    <rdf:Description rdf:about="https://database.factgrid.de/entity/Q2230441">
+    </owl:Class>
+    
+
+
+    <!-- https://database.factgrid.de/entity/Q2230441 -->
+
+
+    <owl:Class rdf:about="https://database.factgrid.de/entity/Q2230441">
+        <four_mms:P34 xml:lang="en">Drastic Depictions</four_mms:P34>
+        <four_mms:P34 xml:lang="de">Drastische Abbildungen</four_mms:P34>
         <four_mms:P423 xml:lang="de">Forschungsdatensatz enthält potenziell verstörendes Bildmaterial. Auch für Film anzuwenden.</four_mms:P423>
         <four_mms:P423 xml:lang="en">Research Data includes or references drastic images (moving or still), which might have a disturbing effect on viewers.</four_mms:P423>
-    </rdf:Description>
-    <rdf:Description rdf:about="https://database.factgrid.de/entity/Q2230442">
+    </owl:Class>
+    
+
+
+    <!-- https://database.factgrid.de/entity/Q2230442 -->
+
+
+    <owl:Class rdf:about="https://database.factgrid.de/entity/Q2230442">
+        <four_mms:P34 xml:lang="en">Drastic Audio</four_mms:P34>
+        <four_mms:P34 xml:lang="de">Drastisches Audiomaterial</four_mms:P34>
         <four_mms:P423 xml:lang="de">Forschungsdatensatz enthält potenziell verstörendes Audiomaterial.</four_mms:P423>
         <four_mms:P423 xml:lang="en">Research Data includes or references drastic sounds, which might have a disturbing effect on viewers.</four_mms:P423>
-    </rdf:Description>
-    <rdf:Description rdf:about="https://database.factgrid.de/entity/Q2230443">
+    </owl:Class>
+    
+
+
+    <!-- https://database.factgrid.de/entity/Q2230443 -->
+
+
+    <owl:Class rdf:about="https://database.factgrid.de/entity/Q2230443">
+        <four_mms:P34 xml:lang="en">Invisible person(s)</four_mms:P34>
+        <four_mms:P34 xml:lang="de">Unsichtbare person(en)</four_mms:P34>
         <four_mms:P423 xml:lang="de">Forschungsdatensatz muss unter Mitwirkung von Personen entstanden sein, deren Identität gegenwärtig nicht bekannt ist.</four_mms:P423>
         <four_mms:P423 xml:lang="en">Research Data depends on previous work of individuals, whose identities are currently unknown.</four_mms:P423>
-    </rdf:Description>
+    </owl:Class>
 </rdf:RDF>
 
 

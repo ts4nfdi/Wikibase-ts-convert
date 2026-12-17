@@ -93,6 +93,8 @@ def add_items_to_graph(g: Graph, items: list[dict], properties: dict):
 
         item_uri = URIRef(entry["item"]["value"])
 
+        g.add((item_uri, RDF.type, OWL.Class))
+
         for qualifier, qualifier_stats in qualifiers.items():
             if qualifier in entry:
                 g.add((item_uri, properties[qualifier_stats["property"]], apply_uri_or_literal(entry[qualifier], qualifier_stats["lang"])))

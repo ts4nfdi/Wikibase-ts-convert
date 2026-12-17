@@ -141,221 +141,401 @@
     <!-- 
     ///////////////////////////////////////////////////////////////////////////////////////
     //
-    // Annotations
+    // Classes
     //
     ///////////////////////////////////////////////////////////////////////////////////////
      -->
 
 
-    <rdf:Description rdf:about="https://database.factgrid.de/entity/Q11215">
+    
+
+
+    <!-- https://database.factgrid.de/entity/Q11215 -->
+
+
+    <owl:Class rdf:about="https://database.factgrid.de/entity/Q11215">
         <ostdata:P1558 xml:lang="de">resourceTypeGeneral/Dataset</ostdata:P1558>
         <ostdata:P423 xml:lang="en">Data from surveys</ostdata:P423>
         <ostdata:P423 xml:lang="de">Daten aus der Befragung von Personen und Personengruppen</ostdata:P423>
         <ostdata:P598 xml:lang="de">Interview mit einem Zeitzeugen; Experteninterview; Umfrage; Haushaltsbefragung.</ostdata:P598>
         <ostdata:P598 xml:lang="en">interview with a contemporary witness; expert interview; survey; household survey</ostdata:P598>
-    </rdf:Description>
-    <rdf:Description rdf:about="https://database.factgrid.de/entity/Q1194457">
+    </owl:Class>
+    
+
+
+    <!-- https://database.factgrid.de/entity/Q1194457 -->
+
+
+    <owl:Class rdf:about="https://database.factgrid.de/entity/Q1194457">
         <ostdata:P1558 xml:lang="de">resourceTypeGeneral/Dataset</ostdata:P1558>
         <ostdata:P423 xml:lang="en">Geodata and coordinates without direct/integrated visualization</ostdata:P423>
         <ostdata:P423 xml:lang="de">Geodaten und -koordinaten ohne direkte/integrierte Visualisierung</ostdata:P423>
         <ostdata:P598 xml:lang="de">Breiten- und Längengrade eines geographischen Ortes; kartographische Datensets; Vektordaten.</ostdata:P598>
         <ostdata:P598 xml:lang="en">latitude and longitude of a geographical location; cartographic datasets; vector data;</ostdata:P598>
-    </rdf:Description>
-    <rdf:Description rdf:about="https://database.factgrid.de/entity/Q1340545">
+    </owl:Class>
+    
+
+
+    <!-- https://database.factgrid.de/entity/Q1340545 -->
+
+
+    <owl:Class rdf:about="https://database.factgrid.de/entity/Q1340545">
         <ostdata:P1558 xml:lang="de">resourceTypeGeneral/Dataset</ostdata:P1558>
         <ostdata:P423 xml:lang="en">Biographical information and details regarding individuals and groups of people</ostdata:P423>
         <ostdata:P423 xml:lang="de">Biographische Informationen und Angaben über Personen und Personengruppen</ostdata:P423>
         <ostdata:P598 xml:lang="de">Meldelisten; Personenregister; Korrespondenzen.</ostdata:P598>
         <ostdata:P598 xml:lang="en">Registration lists; person registers; correspondence</ostdata:P598>
-    </rdf:Description>
-    <rdf:Description rdf:about="https://database.factgrid.de/entity/Q147829">
+    </owl:Class>
+    
+
+
+    <!-- https://database.factgrid.de/entity/Q147829 -->
+
+
+    <owl:Class rdf:about="https://database.factgrid.de/entity/Q147829">
         <ostdata:P1558 xml:lang="de">resourceTypeGeneral/Dataset</ostdata:P1558>
         <ostdata:P423 xml:lang="de">Auszug/Export von Daten aus einem Datenbanksystem (z. B. MS Access, MySQL), in welchem eine strukturierte Sammlung logisch miteinander verknüpfter Einträge oder Daten elektronisch gespeichert sind.</ostdata:P423>
         <ostdata:P423 xml:lang="en">Extract/export of data from a database system (e.g., MS Access, MySQL) in which a structured collection of logically linked entries or data is stored electronically</ostdata:P423>
         <ostdata:P598 xml:lang="de">Abzug einer relationalen Datenbank zu Gerichtsprozessen mit den Kategorien Anklagepunkte, Strafmaß, Ort, Datum; Graphdatenbank zu einem Personennetzwerk; Tabelle mit Kopfdaten zu Korrespondenzen aus mehreren Archiven.</ostdata:P598>
         <ostdata:P598 xml:lang="en">extract from a relational database on court proceedings with categories such as charges, sentencing, location, date; graph database of a social network; table with header data for correspondence from multiple archives</ostdata:P598>
-    </rdf:Description>
-    <rdf:Description rdf:about="https://database.factgrid.de/entity/Q1785378">
+    </owl:Class>
+    
+
+
+    <!-- https://database.factgrid.de/entity/Q1785378 -->
+
+
+    <owl:Class rdf:about="https://database.factgrid.de/entity/Q1785378">
         <ostdata:P1558 xml:lang="de">resourceTypeGeneral/Dataset</ostdata:P1558>
         <ostdata:P423 xml:lang="en">Metadata regarding artifacts or natural objects</ostdata:P423>
         <ostdata:P423 xml:lang="de">Metadaten zu Artefakten oder natürlichen Objekten</ostdata:P423>
         <ostdata:P598 xml:lang="de">Objekt einer kunsthistorischen Sammlung; Fossilienfundstück; Botanische Sammlung; Archivalien.</ostdata:P598>
         <ostdata:P598 xml:lang="en">object from an art history collection; fossil find; botanical collection; archival documents;</ostdata:P598>
-    </rdf:Description>
-    <rdf:Description rdf:about="https://database.factgrid.de/entity/Q1785528">
+    </owl:Class>
+    
+
+
+    <!-- https://database.factgrid.de/entity/Q1785528 -->
+
+
+    <owl:Class rdf:about="https://database.factgrid.de/entity/Q1785528">
         <ostdata:P1558 xml:lang="de">resourceTypeGeneral/Dataset</ostdata:P1558>
         <ostdata:P423 xml:lang="de">Beschreibung von Arbeitsabläufen bei der Erhebung und Analyse von Daten, die die Nachvollziehbarkeit und Replikation von Forschungsergebnissen sicherstellen</ostdata:P423>
         <ostdata:P423 xml:lang="en">Description of workflows for the collection and analysis of data to ensure the traceability and replication of research results</ostdata:P423>
         <ostdata:P598 xml:lang="de">Ablaufdiagramm; Flussdiagramm (mit UML erstellt); Workflowdiagramme aus Projektmanagementsoftware.</ostdata:P598>
         <ostdata:P598 xml:lang="en">flow chart; flow diagram (created with UML); workflow diagrams from project management software</ostdata:P598>
-    </rdf:Description>
-    <rdf:Description rdf:about="https://database.factgrid.de/entity/Q1792872">
+    </owl:Class>
+    
+
+
+    <!-- https://database.factgrid.de/entity/Q1792872 -->
+
+
+    <owl:Class rdf:about="https://database.factgrid.de/entity/Q1792872">
         <ostdata:P1558 xml:lang="de">resourceTypeGeneral/Dataset</ostdata:P1558>
         <ostdata:P423 xml:lang="de">Angaben zu den Konfigurationseinstellungen von Versuchsanordnungen, die für die Nachvollziehbarkeit und Replikation von Forschungsergebnissen notwendig sind</ostdata:P423>
         <ostdata:P423 xml:lang="en">Details on the configuration settings of experimental setups necessary for the traceability and replication of research results</ostdata:P423>
         <ostdata:P598 xml:lang="de">Konfigurationseinstellung eines 3D-Druckers, um Repliken antiker Fundstücke zu erstellen; Einstellungen bei Algorithmen des maschinellen Lernens; Konfigurationsparameter bzw. -dateien für Softwareumgebungen.</ostdata:P598>
         <ostdata:P598 xml:lang="en">configuration settings of a 3D printer to create replicas of ancient finds; settings for machine learning algorithms; configuration parameters or files for software environments</ostdata:P598>
-    </rdf:Description>
-    <rdf:Description rdf:about="https://database.factgrid.de/entity/Q1817710">
+    </owl:Class>
+    
+
+
+    <!-- https://database.factgrid.de/entity/Q1817710 -->
+
+
+    <owl:Class rdf:about="https://database.factgrid.de/entity/Q1817710">
         <ostdata:P1558 xml:lang="de">resourceTypeGeneral/Dataset</ostdata:P1558>
         <ostdata:P423 xml:lang="en">Spoken words</ostdata:P423>
         <ostdata:P423 xml:lang="de">gesprochene Worte</ostdata:P423>
         <ostdata:P598 xml:lang="de">Lied; Gesang; Vortrag; Sprachaufzeichnungen.</ostdata:P598>
         <ostdata:P598 xml:lang="en">song; singing; lecture; audio recordings</ostdata:P598>
-    </rdf:Description>
-    <rdf:Description rdf:about="https://database.factgrid.de/entity/Q219446">
+    </owl:Class>
+    
+
+
+    <!-- https://database.factgrid.de/entity/Q219446 -->
+
+
+    <owl:Class rdf:about="https://database.factgrid.de/entity/Q219446">
         <ostdata:P1558 xml:lang="de">resourceTypeGeneral/Dataset</ostdata:P1558>
         <ostdata:P423 xml:lang="en">Bibliography</ostdata:P423>
         <ostdata:P423 xml:lang="de">Verzeichnis mit Literaturnachweisen</ostdata:P423>
         <ostdata:P598 xml:lang="de">Arbeits-, Projekt- und Fachbibliographien.</ostdata:P598>
         <ostdata:P598 xml:lang="en">Working, project, and subject bibliographies</ostdata:P598>
-    </rdf:Description>
-    <rdf:Description rdf:about="https://database.factgrid.de/entity/Q2231173">
+    </owl:Class>
+    
+
+
+    <!-- https://database.factgrid.de/entity/Q2231173 -->
+
+
+    <owl:Class rdf:about="https://database.factgrid.de/entity/Q2231173">
         <ostdata:P1558 xml:lang="de">resourceTypeGeneral/Dataset</ostdata:P1558>
         <ostdata:P423 xml:lang="en">Log files from experimental setups necessary for the traceability and replication of research results</ostdata:P423>
         <ostdata:P423 xml:lang="de">Logdateien von Versuchsanordnungen, die für die Nachvollziehbarkeit und Replikation von Forschungsergebnissen notwendig sind</ostdata:P423>
         <ostdata:P598 xml:lang="de">Logdatei eines Algorithmus; Protokolldatei eines Farbspektrometers.</ostdata:P598>
         <ostdata:P598 xml:lang="en">log file of an algorithm; protocol file of a color spectrometer</ostdata:P598>
-    </rdf:Description>
-    <rdf:Description rdf:about="https://database.factgrid.de/entity/Q2231174">
+    </owl:Class>
+    
+
+
+    <!-- https://database.factgrid.de/entity/Q2231174 -->
+
+
+    <owl:Class rdf:about="https://database.factgrid.de/entity/Q2231174">
         <ostdata:P1558 xml:lang="de">resourceTypeGeneral/Dataset</ostdata:P1558>
         <ostdata:P423 xml:lang="en">Data resulting from the measurement of physical phenomena using technical instruments</ostdata:P423>
         <ostdata:P423 xml:lang="de">Daten, die das Ergebnis von Messungen physikalischer Phänomene mit technischen Instrumenten sind</ostdata:P423>
         <ostdata:P598 xml:lang="de">Ergebnisse einer Radiokarbonanalyse.</ostdata:P598>
         <ostdata:P598 xml:lang="en">results of a radiocarbon analysis</ostdata:P598>
-    </rdf:Description>
-    <rdf:Description rdf:about="https://database.factgrid.de/entity/Q2231175">
+    </owl:Class>
+    
+
+
+    <!-- https://database.factgrid.de/entity/Q2231175 -->
+
+
+    <owl:Class rdf:about="https://database.factgrid.de/entity/Q2231175">
         <ostdata:P1558 xml:lang="de">resourceTypeGeneral/Dataset</ostdata:P1558>
         <ostdata:P423 xml:lang="en">Information on the nodes and edges</ostdata:P423>
         <ostdata:P423 xml:lang="de">Informationen zu den Knoten und Verbindungen in einem auf Graphentheorien basierendem Netzwerk</ostdata:P423>
         <ostdata:P598 xml:lang="de">Beziehungsnetzwerke von Personen; Zitationsnetzwerke für bibliometrische Analysen; Ortsnetzwerke.</ostdata:P598>
         <ostdata:P598 xml:lang="en">relationship networks of individuals; citation networks for bibliometric analyses; location networks;</ostdata:P598>
-    </rdf:Description>
-    <rdf:Description rdf:about="https://database.factgrid.de/entity/Q2231176">
+    </owl:Class>
+    
+
+
+    <!-- https://database.factgrid.de/entity/Q2231176 -->
+
+
+    <owl:Class rdf:about="https://database.factgrid.de/entity/Q2231176">
         <ostdata:P1558 xml:lang="de">resourceTypeGeneral/Dataset</ostdata:P1558>
         <ostdata:P423 xml:lang="de">Quellcode</ostdata:P423>
         <ostdata:P423 xml:lang="en">Source code</ostdata:P423>
         <ostdata:P598 xml:lang="de">Computerskripte; Programmcode; Datenstrukturen und/oder technische Datenmodelle.</ostdata:P598>
         <ostdata:P598 xml:lang="en">computer scripts; program code</ostdata:P598>
-    </rdf:Description>
-    <rdf:Description rdf:about="https://database.factgrid.de/entity/Q2231177">
+    </owl:Class>
+    
+
+
+    <!-- https://database.factgrid.de/entity/Q2231177 -->
+
+
+    <owl:Class rdf:about="https://database.factgrid.de/entity/Q2231177">
         <ostdata:P1558 xml:lang="de">resourceTypeGeneral/Dataset</ostdata:P1558>
         <ostdata:P423 xml:lang="en">Systematic organization of information regarding a specific field of knowledge based on a specific structure</ostdata:P423>
         <ostdata:P423 xml:lang="de">Systematische Ordnung von Informationen über einen bestimmten Wissensbereich anhand einer spezifischen Struktur</ostdata:P423>
         <ostdata:P598 xml:lang="de">Kodierliste; Klassifikation/Taxonomie; Thesaurus; Ontologie; konzeptuelles Datenmodell einer Datenbank; Annotationsschema.</ostdata:P598>
         <ostdata:P598 xml:lang="en">data structures and/or technical data models; coding list; classification/taxonomy; thesaurus; ontology; conceptual data model of a database; annotation schema</ostdata:P598>
-    </rdf:Description>
-    <rdf:Description rdf:about="https://database.factgrid.de/entity/Q2231178">
+    </owl:Class>
+    
+
+
+    <!-- https://database.factgrid.de/entity/Q2231178 -->
+
+
+    <owl:Class rdf:about="https://database.factgrid.de/entity/Q2231178">
         <ostdata:P1558 xml:lang="de">resourceTypeGeneral/Dataset</ostdata:P1558>
         <ostdata:P423 xml:lang="de">Angaben über Ereignisse, Perioden oder Zeitreihen</ostdata:P423>
         <ostdata:P423 xml:lang="en">Information on events, periods, or time series</ostdata:P423>
         <ostdata:P598 xml:lang="de">Event Coding Schemes; Ereignisse als Nanopublikation in PeriodO; Aus einer Chronik extrahierte Zeitangaben; Epochenklassifizierungen.</ostdata:P598>
         <ostdata:P598 xml:lang="en">event coding schemes; events as nanopublications in PeriodO; time references extracted from a chronicle; epoch classifications</ostdata:P598>
-    </rdf:Description>
-    <rdf:Description rdf:about="https://database.factgrid.de/entity/Q2231180">
+    </owl:Class>
+    
+
+
+    <!-- https://database.factgrid.de/entity/Q2231180 -->
+
+
+    <owl:Class rdf:about="https://database.factgrid.de/entity/Q2231180">
         <ostdata:P1558 xml:lang="de">resourceTypeGeneral/Dataset</ostdata:P1558>
         <ostdata:P423 xml:lang="en">Analysis of data and statistical surveys</ostdata:P423>
         <ostdata:P423 xml:lang="de">Auswertungen von Daten und statistischen Erhebungen</ostdata:P423>
         <ostdata:P598 xml:lang="de">Auswertung von Passagier- oder Steuerlisten; Zensusdaten</ostdata:P598>
         <ostdata:P598 xml:lang="en">evaluation of passenger or tax lists; census data</ostdata:P598>
-    </rdf:Description>
-    <rdf:Description rdf:about="https://database.factgrid.de/entity/Q2232909">
+    </owl:Class>
+    
+
+
+    <!-- https://database.factgrid.de/entity/Q2232909 -->
+
+
+    <owl:Class rdf:about="https://database.factgrid.de/entity/Q2232909">
         <ostdata:P1558 xml:lang="de">resourceTypeGeneral/Dataset</ostdata:P1558>
         <ostdata:P423 xml:lang="en">Structured graphical representations of facts and information</ostdata:P423>
         <ostdata:P423 xml:lang="de">Strukturierte graphische Darstellungen von Sachverhalten und Informationen</ostdata:P423>
         <ostdata:P598 xml:lang="de">Diagramme; Schemata; Concept Maps;</ostdata:P598>
         <ostdata:P598 xml:lang="en">diagrams; schemata; concept maps;</ostdata:P598>
-    </rdf:Description>
-    <rdf:Description rdf:about="https://database.factgrid.de/entity/Q249734">
+    </owl:Class>
+    
+
+
+    <!-- https://database.factgrid.de/entity/Q249734 -->
+
+
+    <owl:Class rdf:about="https://database.factgrid.de/entity/Q249734">
         <ostdata:P1558 xml:lang="de">resourceTypeGeneral/Dataset</ostdata:P1558>
         <ostdata:P423 xml:lang="en">Formalized visualization of real objects</ostdata:P423>
         <ostdata:P423 xml:lang="de">formalisierte Visualisierung realer Objekte</ostdata:P423>
         <ostdata:P598 xml:lang="de">Pläne; Grundrisse; Zeichnungen; digitale Rekonstruktion von Gebäuden; CAD-Dateien als Grundlage für den 3D-Druck der Replik eines antiken Fundstückes.</ostdata:P598>
         <ostdata:P598 xml:lang="en">plans; floor plans; drawings; digital reconstruction of buildings; CAD files as a basis for the 3D printing of a replica of an ancient find</ostdata:P598>
-    </rdf:Description>
-    <rdf:Description rdf:about="https://database.factgrid.de/entity/Q385385">
+    </owl:Class>
+    
+
+
+    <!-- https://database.factgrid.de/entity/Q385385 -->
+
+
+    <owl:Class rdf:about="https://database.factgrid.de/entity/Q385385">
         <ostdata:P1558 xml:lang="de">resourceTypeGeneral/Dataset</ostdata:P1558>
         <ostdata:P423 xml:lang="de">Karten als visuelle Repräsentationen von geografischen Informationen (keine Retrodigitalisate bereits anderswo veröffentlichter bzw. zu veröffentlichender Karten)</ostdata:P423>
         <ostdata:P423 xml:lang="en">Maps as visual representations of geographical information (excluding retro-digitizations of maps already published or to be published elsewhere)</ostdata:P423>
         <ostdata:P598 xml:lang="de">Topografische Karte eines Grabungsfeldes; Karte mit Angaben zu Heeresbewegungen; schematische Karten.</ostdata:P598>
         <ostdata:P598 xml:lang="en">topographic map of an excavation site; map with information on troop movements; schematic maps</ostdata:P598>
-    </rdf:Description>
-    <rdf:Description rdf:about="https://database.factgrid.de/entity/Q389558">
+    </owl:Class>
+    
+
+
+    <!-- https://database.factgrid.de/entity/Q389558 -->
+
+
+    <owl:Class rdf:about="https://database.factgrid.de/entity/Q389558">
         <ostdata:P1558 xml:lang="de">resourceTypeGeneral/Dataset</ostdata:P1558>
         <ostdata:P423 xml:lang="en">Film and video recordings as well as image animations (2D and 3D)</ostdata:P423>
         <ostdata:P423 xml:lang="de">Film- und Videoaufnahmen sowie Bildanimationen (2D und 3D)</ostdata:P423>
         <ostdata:P598 xml:lang="en">Video recording of an interview</ostdata:P598>
         <ostdata:P598 xml:lang="de">Videoaufnahme eines Interviews</ostdata:P598>
-    </rdf:Description>
-    <rdf:Description rdf:about="https://database.factgrid.de/entity/Q394877">
+    </owl:Class>
+    
+
+
+    <!-- https://database.factgrid.de/entity/Q394877 -->
+
+
+    <owl:Class rdf:about="https://database.factgrid.de/entity/Q394877">
         <ostdata:P1558 xml:lang="de">resourceTypeGeneral/Dataset</ostdata:P1558>
         <ostdata:P423 xml:lang="en">Visual documentation using photographic or optomechanical techniques (2D and 3D), without additional structural information</ostdata:P423>
         <ostdata:P423 xml:lang="de">visuelle Dokumentation anhand fotografischer oder optomechanischer Techniken (2D und 3D), ohne zusätzliche Strukturinformationen</ostdata:P423>
         <ostdata:P598 xml:lang="de">Fotografie einer Replik eines antiken Fundstückes; Bilddokumentation zu archäologischen Ausgrabungen.</ostdata:P598>
         <ostdata:P598 xml:lang="en">photograph of a replica of an ancient find; visual documentation of archaeological excavations</ostdata:P598>
-    </rdf:Description>
-    <rdf:Description rdf:about="https://database.factgrid.de/entity/Q395221">
+    </owl:Class>
+    
+
+
+    <!-- https://database.factgrid.de/entity/Q395221 -->
+
+
+    <owl:Class rdf:about="https://database.factgrid.de/entity/Q395221">
         <ostdata:P1558 xml:lang="de">resourceTypeGeneral/Dataset</ostdata:P1558>
         <ostdata:P423 xml:lang="en">Text editions; unlike annotations, text editions go beyond simple enrichments with tags or keywords.</ostdata:P423>
         <ostdata:P423 xml:lang="de">Texteditionen; Im Unterschied zu Annotationen gehen Texteditionen über reine Anreicherungen mit Tags oder Schlagworten hinaus.</ostdata:P423>
         <ostdata:P598 xml:lang="en">critical editions; commentaries; translations; historical-critical editions; philological-critical editions; digital editions; hybrid editions</ostdata:P598>
         <ostdata:P598 xml:lang="de">kritische Ausgaben; Kommentare; Übersetzungen; Historisch-kritische Editionen; Philologisch-kritische Editionen; Digitale Editionen; Hybride Editionen.</ostdata:P598>
-    </rdf:Description>
-    <rdf:Description rdf:about="https://database.factgrid.de/entity/Q396040">
+    </owl:Class>
+    
+
+
+    <!-- https://database.factgrid.de/entity/Q396040 -->
+
+
+    <owl:Class rdf:about="https://database.factgrid.de/entity/Q396040">
         <ostdata:P423 xml:lang="en"></ostdata:P423>
         <ostdata:P423 xml:lang="de">Für die Beschreibung von Forschungsdatensätzen, die bislang nicht von den OstData-Inhaltstypen abgedeckt sind</ostdata:P423>
         <ostdata:P598 xml:lang="en"></ostdata:P598>
         <ostdata:P598 xml:lang="de">-</ostdata:P598>
-    </rdf:Description>
-    <rdf:Description rdf:about="https://database.factgrid.de/entity/Q398951">
+    </owl:Class>
+    
+
+
+    <!-- https://database.factgrid.de/entity/Q398951 -->
+
+
+    <owl:Class rdf:about="https://database.factgrid.de/entity/Q398951">
         <ostdata:P1558 xml:lang="de">resourceTypeGeneral/Dataset</ostdata:P1558>
         <ostdata:P423 xml:lang="en">Standalone executable computer programs</ostdata:P423>
         <ostdata:P423 xml:lang="de">selbstständig ausführbare Computerprogramme</ostdata:P423>
         <ostdata:P598 xml:lang="de">Ausführbare Annotationswerkzeuge für Texte; Tools.</ostdata:P598>
         <ostdata:P598 xml:lang="en">executable annotation tools for texts</ostdata:P598>
-    </rdf:Description>
-    <rdf:Description rdf:about="https://database.factgrid.de/entity/Q425486">
+    </owl:Class>
+    
+
+
+    <!-- https://database.factgrid.de/entity/Q425486 -->
+
+
+    <owl:Class rdf:about="https://database.factgrid.de/entity/Q425486">
         <ostdata:P1558 xml:lang="de">resourceTypeGeneral/Dataset</ostdata:P1558>
         <ostdata:P423 xml:lang="de">Aufnahmen von Tönen und Geräuschen</ostdata:P423>
         <ostdata:P423 xml:lang="en">Recordings of sounds and noises</ostdata:P423>
         <ostdata:P598 xml:lang="de">Soundscape; Umgebungsgeräusche; Tierlaute.</ostdata:P598>
         <ostdata:P598 xml:lang="en">soundscape; ambient noises; animal sounds</ostdata:P598>
-    </rdf:Description>
-    <rdf:Description rdf:about="https://database.factgrid.de/entity/Q439353">
+    </owl:Class>
+    
+
+
+    <!-- https://database.factgrid.de/entity/Q439353 -->
+
+
+    <owl:Class rdf:about="https://database.factgrid.de/entity/Q439353">
         <ostdata:P1558 xml:lang="de">resourceTypeGeneral/Dataset</ostdata:P1558>
         <ostdata:P423 xml:lang="en">Transcripts of audio recordings or text carriers</ostdata:P423>
         <ostdata:P423 xml:lang="de">Transkripte von Sprachaufnahmen oder von Textträgern</ostdata:P423>
         <ostdata:P598 xml:lang="de">Interviewtranskript; Handschriftentranskript.</ostdata:P598>
         <ostdata:P598 xml:lang="en">interview transcript; manuscript transcript</ostdata:P598>
-    </rdf:Description>
-    <rdf:Description rdf:about="https://database.factgrid.de/entity/Q458361">
+    </owl:Class>
+    
+
+
+    <!-- https://database.factgrid.de/entity/Q458361 -->
+
+
+    <owl:Class rdf:about="https://database.factgrid.de/entity/Q458361">
         <ostdata:P1558 xml:lang="de">resourceTypeGeneral/Dataset</ostdata:P1558>
         <ostdata:P423 xml:lang="en">Inventory of an archive or a special collection</ostdata:P423>
         <ostdata:P423 xml:lang="de">Verzeichnis der Inhalte eines Archivs, einer Sammlung oder eines spezifischen Bestandes</ostdata:P423>
         <ostdata:P598 xml:lang="de">Findbücher; Inventarlisten; Bestandsbeschreibungen von Sammlungen, Archiven und Archivbeständen; Provenienzangaben eines Bestandes (als Liste oder Datenbank).</ostdata:P598>
         <ostdata:P598 xml:lang="en">finding aids; inventory lists; descriptions of collections, archives, and archival holdings; provenance information of a holding (as a list or database)</ostdata:P598>
-    </rdf:Description>
-    <rdf:Description rdf:about="https://database.factgrid.de/entity/Q515718">
+    </owl:Class>
+    
+
+
+    <!-- https://database.factgrid.de/entity/Q515718 -->
+
+
+    <owl:Class rdf:about="https://database.factgrid.de/entity/Q515718">
         <ostdata:P1558 xml:lang="de">resourceTypeGeneral/Dataset</ostdata:P1558>
         <ostdata:P423 xml:lang="de">Anreicherung von Daten mit Kommentaren, Verschlagwortung oder Markierung von bestimmten Text-, Bild- oder Audiosegmenten (z. B. durch Auszeichnung von „Tags“ in XML)</ostdata:P423>
         <ostdata:P423 xml:lang="en">Enriching data with comments, tagging or highlighting specific text, image or audio segments (e.g. by adding ‘tags’ in XML)</ostdata:P423>
         <ostdata:P598 xml:lang="en">Use of ‘named entity’ tagging for text annotation; labelling of individual image subjects.</ostdata:P598>
         <ostdata:P598 xml:lang="de">Verwendung von „Named Entities“-Verschlagwortung zur Text-Annotation; Markierung einzelner Bildmotive.</ostdata:P598>
-    </rdf:Description>
-    <rdf:Description rdf:about="https://database.factgrid.de/entity/Q515723">
+    </owl:Class>
+    
+
+
+    <!-- https://database.factgrid.de/entity/Q515723 -->
+
+
+    <owl:Class rdf:about="https://database.factgrid.de/entity/Q515723">
         <ostdata:P1558 xml:lang="de">resourceTypeGeneral/Dataset</ostdata:P1558>
         <ostdata:P423 xml:lang="de">Exzerpte von wissenschaftlichen Texten, Vorträgen, Quellen und Archivalien</ostdata:P423>
         <ostdata:P423 xml:lang="en">Text editions; unlike annotations, text editions go beyond simple enrichments with tags or keywords.</ostdata:P423>
         <ostdata:P598 xml:lang="de">Zusammenfassung einer oder mehrerer Quellen; Auswertung von Archivmaterial; strukturiert erfasste Informationen auf der Basis von Quellen (z. B. in Tabellenform oder als Datenbank).</ostdata:P598>
         <ostdata:P598 xml:lang="en">summary of one or more sources; evaluation of archival material; structured information captured on the basis of sources (e.g., in tabular form or as a database)</ostdata:P598>
-    </rdf:Description>
-    <rdf:Description rdf:about="https://database.factgrid.de/entity/Q959491">
+    </owl:Class>
+    
+
+
+    <!-- https://database.factgrid.de/entity/Q959491 -->
+
+
+    <owl:Class rdf:about="https://database.factgrid.de/entity/Q959491">
         <ostdata:P1558 xml:lang="de">resourceTypeGeneral/Dataset</ostdata:P1558>
         <ostdata:P423 xml:lang="en">Data collected within the framework of linguistic research or serving as a basis for it</ostdata:P423>
         <ostdata:P423 xml:lang="de">Daten, die im Rahmen von sprachwissenschaftlicher Forschung erhoben worden sind oder dieser als Grundlage dienen</ostdata:P423>
         <ostdata:P598 xml:lang="de">Tonaufnahmen mit Sprachbeispielen; Textuelle Sprachkorpora.</ostdata:P598>
         <ostdata:P598 xml:lang="en">audio recordings with speech samples; textual speech corpora</ostdata:P598>
-    </rdf:Description>
+    </owl:Class>
 </rdf:RDF>
 
 

@@ -60,7 +60,7 @@ ORDER BY ?propertyId
 METADATA_QUERY = """
 SELECT ?field ?value ?valueLabel
 WHERE {
-    wd:Q2230289 p:P899 ?statement.
+    wd:Q2230435 p:P899 ?statement.
 
     ?statement ps:P899 wd:P267.
     ?statement ?qualifier ?value.
